@@ -8,6 +8,8 @@ jobs:
   create-tag:
     name: Creating tag
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Checkout the repo
         uses: actions/checkout@v7
@@ -16,7 +18,7 @@ jobs:
         id: changelog
         uses: TriPSs/conventional-changelog-action@v6
         with:
-          github-token: ${{ secrets.PA_TOKEN }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
           output-file: "false"
           skip-commit: "true"
           create-summary: 'true'
@@ -29,6 +31,8 @@ jobs:
     needs: create-tag
     # only run if the tag is not empty
     if: ${{ needs.create-tag.outputs.tag != '' }}
+    permissions:
+      contents: write
     steps:
 
       - name: Checkout the repo
