@@ -3,7 +3,13 @@ updates:
   - package-ecosystem: 'gomod'
     directory: '/'
     schedule:
-      interval: 'weekly'
+      interval: 'monthly'
+    cooldown:
+      default-days: 7
+    groups:
+      gomod-minor-patch:
+        applies-to: version-updates
+        update-types: ['minor', 'patch']
     labels: ['dependencies']
     commit-message:
       prefix: 'chore'
@@ -11,7 +17,13 @@ updates:
   - package-ecosystem: 'github-actions'
     directory: '/'
     schedule:
-      interval: 'weekly'
+      interval: 'monthly'
+    cooldown:
+      default-days: 7
+    groups:
+      github-actions-minor-patch:
+        applies-to: version-updates
+        update-types: ['minor', 'patch']
     labels: ['dependencies']
     commit-message:
       prefix: 'chore'
